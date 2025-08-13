@@ -12,7 +12,7 @@ It includes role-based navigation, responsive design, and an elegant UI for mana
 - 📘 **TypeScript** – Type-safe JavaScript
 - 🎨 **Tailwind CSS** – Utility-first styling
 - 🖌 **shadcn/ui** – Accessible, modern UI components
-<!-- - 🔗 **Lucide Icons** – Beautiful, customizable icons -->
+- 🔗 **Lucide Icons** – Beautiful, customizable icons
 
 ## 🛠 Installation & Local Development
 
