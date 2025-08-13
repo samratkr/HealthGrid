@@ -1,67 +1,71 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Users, Search, Plus, Eye, Edit, Trash2 } from 'lucide-react';
+import { Users, Search, Plus, Eye, Edit, Trash2 } from "lucide-react";
 
 const PatientManagement = () => {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [patients] = useState([
     {
-      id: 'P001',
-      name: 'John Doe',
+      id: "P001",
+      name: "John Doe",
       age: 45,
-      gender: 'Male',
-      phone: '+1-234-567-8901',
-      status: 'Active',
-      lastVisit: '2024-01-15',
-      department: 'Cardiology'
+      gender: "Male",
+      phone: "+1-234-567-8901",
+      status: "Active",
+      lastVisit: "2024-01-15",
+      department: "Cardiology",
     },
     {
-      id: 'P002',
-      name: 'Jane Smith',
+      id: "P002",
+      name: "Jane Smith",
       age: 32,
-      gender: 'Female',
-      phone: '+1-234-567-8902',
-      status: 'Discharged',
-      lastVisit: '2024-01-10',
-      department: 'General Medicine'
+      gender: "Female",
+      phone: "+1-234-567-8902",
+      status: "Discharged",
+      lastVisit: "2024-01-10",
+      department: "General Medicine",
     },
     {
-      id: 'P003',
-      name: 'Mike Johnson',
+      id: "P003",
+      name: "Mike Johnson",
       age: 28,
-      gender: 'Male',
-      phone: '+1-234-567-8903',
-      status: 'Active',
-      lastVisit: '2024-01-20',
-      department: 'Orthopedics'
+      gender: "Male",
+      phone: "+1-234-567-8903",
+      status: "Active",
+      lastVisit: "2024-01-20",
+      department: "Orthopedics",
     },
     {
-      id: 'P004',
-      name: 'Sarah Wilson',
+      id: "P004",
+      name: "Sarah Wilson",
       age: 55,
-      gender: 'Female',
-      phone: '+1-234-567-8904',
-      status: 'Admitted',
-      lastVisit: '2024-01-18',
-      department: 'Surgery'
-    }
+      gender: "Female",
+      phone: "+1-234-567-8904",
+      status: "Admitted",
+      lastVisit: "2024-01-18",
+      department: "Surgery",
+    },
   ]);
 
-  const filteredPatients = patients.filter(patient =>
-    patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    patient.id.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredPatients = patients.filter(
+    (patient) =>
+      patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      patient.id.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'Active': return 'bg-green-100 text-green-800';
-      case 'Admitted': return 'bg-blue-100 text-blue-800';
-      case 'Discharged': return 'bg-gray-100 text-gray-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case "Active":
+        return "bg-green-100 text-green-800";
+      case "Admitted":
+        return "bg-blue-100 text-blue-800";
+      case "Discharged":
+        return "bg-gray-100 text-gray-800";
+      default:
+        return "bg-gray-100 text-gray-800";
     }
   };
 
@@ -70,7 +74,9 @@ const PatientManagement = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <Users className="h-6 w-6 text-blue-600" />
-          <h2 className="text-3xl font-bold text-gray-800">Patient Management</h2>
+          <h2 className="text-2xl font-bold text-gray-800">
+            Patient Management
+          </h2>
         </div>
         <Button className="bg-blue-600 hover:bg-blue-700">
           <Plus className="h-4 w-4 mr-2" />
@@ -98,21 +104,44 @@ const PatientManagement = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left p-4 font-semibold text-gray-700">Patient ID</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Name</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Age</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Gender</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Phone</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Department</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Status</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Last Visit</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Actions</th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Patient ID
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Name
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Age
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Gender
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Phone
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Department
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Status
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Last Visit
+                  </th>
+                  <th className="text-left p-4 font-semibold text-gray-700">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {filteredPatients.map((patient) => (
-                  <tr key={patient.id} className="border-b border-gray-100 hover:bg-gray-50">
-                    <td className="p-4 font-medium text-blue-600">{patient.id}</td>
+                  <tr
+                    key={patient.id}
+                    className="border-b border-gray-100 hover:bg-gray-50"
+                  >
+                    <td className="p-4 font-medium text-blue-600">
+                      {patient.id}
+                    </td>
                     <td className="p-4 font-medium">{patient.name}</td>
                     <td className="p-4">{patient.age}</td>
                     <td className="p-4">{patient.gender}</td>
@@ -126,13 +155,25 @@ const PatientManagement = () => {
                     <td className="p-4">{patient.lastVisit}</td>
                     <td className="p-4">
                       <div className="flex space-x-2">
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                        >
                           <Eye className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                        >
                           <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-red-600 hover:text-red-800">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0 text-red-600 hover:text-red-800"
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -156,8 +197,12 @@ const PatientManagement = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Patients</p>
-                <p className="text-3xl font-bold text-gray-900">{patients.length}</p>
+                <p className="text-sm font-medium text-gray-600">
+                  Total Patients
+                </p>
+                <p className="text-2xl font-bold text-gray-900">
+                  {patients.length}
+                </p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -168,9 +213,11 @@ const PatientManagement = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Patients</p>
-                <p className="text-3xl font-bold text-green-600">
-                  {patients.filter(p => p.status === 'Active').length}
+                <p className="text-sm font-medium text-gray-600">
+                  Active Patients
+                </p>
+                <p className="text-2xl font-bold text-green-600">
+                  {patients.filter((p) => p.status === "Active").length}
                 </p>
               </div>
               <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center">
@@ -184,9 +231,11 @@ const PatientManagement = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Admitted Patients</p>
-                <p className="text-3xl font-bold text-blue-600">
-                  {patients.filter(p => p.status === 'Admitted').length}
+                <p className="text-sm font-medium text-gray-600">
+                  Admitted Patients
+                </p>
+                <p className="text-2xl font-bold text-blue-600">
+                  {patients.filter((p) => p.status === "Admitted").length}
                 </p>
               </div>
               <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">

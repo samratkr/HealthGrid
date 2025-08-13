@@ -1,39 +1,44 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileText, Calendar, User } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { FileText, Calendar, User } from "lucide-react";
 
 const DischargeForm = () => {
   const [formData, setFormData] = useState({
-    patientName: '',
-    patientId: '',
-    admissionDate: '',
-    dischargeDate: new Date().toISOString().split('T')[0],
-    dischargingDoctor: '',
-    diagnosis: '',
-    treatment: '',
-    condition: '',
-    instructions: '',
-    followUpDate: '',
-    medications: '',
-    dischargeType: ''
+    patientName: "",
+    patientId: "",
+    admissionDate: "",
+    dischargeDate: new Date().toISOString().split("T")[0],
+    dischargingDoctor: "",
+    diagnosis: "",
+    treatment: "",
+    condition: "",
+    instructions: "",
+    followUpDate: "",
+    medications: "",
+    dischargeType: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Discharge form submitted:', formData);
+    console.log("Discharge form submitted:", formData);
     // Handle form submission logic here
   };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
@@ -41,7 +46,9 @@ const DischargeForm = () => {
     <div className="space-y-6">
       <div className="flex items-center space-x-2">
         <FileText className="h-6 w-6 text-green-600" />
-        <h2 className="text-3xl font-bold text-gray-800">Patient Discharge Form</h2>
+        <h2 className="text-2xl font-bold text-gray-800">
+          Patient Discharge Form
+        </h2>
       </div>
 
       <Card>
@@ -59,17 +66,21 @@ const DischargeForm = () => {
                 <Input
                   id="patientName"
                   value={formData.patientName}
-                  onChange={(e) => handleInputChange('patientName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientName", e.target.value)
+                  }
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="patientId">Patient ID</Label>
                 <Input
                   id="patientId"
                   value={formData.patientId}
-                  onChange={(e) => handleInputChange('patientId', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientId", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -79,7 +90,9 @@ const DischargeForm = () => {
                 <Input
                   id="dischargingDoctor"
                   value={formData.dischargingDoctor}
-                  onChange={(e) => handleInputChange('dischargingDoctor', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("dischargingDoctor", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -92,7 +105,9 @@ const DischargeForm = () => {
                   id="admissionDate"
                   type="date"
                   value={formData.admissionDate}
-                  onChange={(e) => handleInputChange('admissionDate', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("admissionDate", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -103,14 +118,21 @@ const DischargeForm = () => {
                   id="dischargeDate"
                   type="date"
                   value={formData.dischargeDate}
-                  onChange={(e) => handleInputChange('dischargeDate', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("dischargeDate", e.target.value)
+                  }
                   required
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="dischargeType">Discharge Type</Label>
-                <Select value={formData.dischargeType} onValueChange={(value) => handleInputChange('dischargeType', value)}>
+                <Select
+                  value={formData.dischargeType}
+                  onValueChange={(value) =>
+                    handleInputChange("dischargeType", value)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select discharge type" />
                   </SelectTrigger>
@@ -130,7 +152,9 @@ const DischargeForm = () => {
                 <Textarea
                   id="diagnosis"
                   value={formData.diagnosis}
-                  onChange={(e) => handleInputChange('diagnosis', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("diagnosis", e.target.value)
+                  }
                   placeholder="Enter final diagnosis..."
                   className="min-h-24"
                   required
@@ -142,7 +166,9 @@ const DischargeForm = () => {
                 <Textarea
                   id="treatment"
                   value={formData.treatment}
-                  onChange={(e) => handleInputChange('treatment', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("treatment", e.target.value)
+                  }
                   placeholder="Describe treatment provided during stay..."
                   className="min-h-24"
                 />
@@ -153,7 +179,9 @@ const DischargeForm = () => {
                 <Textarea
                   id="condition"
                   value={formData.condition}
-                  onChange={(e) => handleInputChange('condition', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("condition", e.target.value)
+                  }
                   placeholder="Describe patient's condition at discharge..."
                   className="min-h-24"
                 />
@@ -164,7 +192,9 @@ const DischargeForm = () => {
                 <Textarea
                   id="instructions"
                   value={formData.instructions}
-                  onChange={(e) => handleInputChange('instructions', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("instructions", e.target.value)
+                  }
                   placeholder="Post-discharge care instructions..."
                   className="min-h-24"
                 />
@@ -175,7 +205,9 @@ const DischargeForm = () => {
                 <Textarea
                   id="medications"
                   value={formData.medications}
-                  onChange={(e) => handleInputChange('medications', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("medications", e.target.value)
+                  }
                   placeholder="List prescribed medications with dosage..."
                   className="min-h-24"
                 />
@@ -188,7 +220,9 @@ const DischargeForm = () => {
                 id="followUpDate"
                 type="date"
                 value={formData.followUpDate}
-                onChange={(e) => handleInputChange('followUpDate', e.target.value)}
+                onChange={(e) =>
+                  handleInputChange("followUpDate", e.target.value)
+                }
               />
             </div>
 

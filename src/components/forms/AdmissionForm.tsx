@@ -58,7 +58,7 @@ const AdmissionForm = () => {
     <div className="space-y-6">
       <div className="flex items-center space-x-3">
         <UserPlus className="h-8 w-8 text-blue-600" />
-        <h2 className="text-3xl font-bold text-gray-800">
+        <h2 className="text-2xl font-bold text-gray-800">
           Patient Admission Form
         </h2>
       </div>

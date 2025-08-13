@@ -103,22 +103,20 @@ const Dashboard: React.FC<DashboardProps> = ({ userRole }) => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold text-gray-800">Dashboard</h2>
+        <h2 className="text-2xl font-bold text-gray-800">Dashboard</h2>
         <Badge className="bg-blue-100 text-blue-800">
           Welcome, {userRole.charAt(0).toUpperCase() + userRole.slice(1)}
         </Badge>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map(({ title, value, icon: Icon, color, bg }, index) => (
           <Card key={index} className="hover:shadow-lg transition-shadow">
             <CardContent className="p-6 flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-gray-600">{title}</p>
-                <p className="text-3xl font-bold text-gray-900">{value}</p>
+                <p className="text-2xl font-bold text-gray-900">{value}</p>
               </div>
               <div className={`p-3 rounded-full ${bg}`}>
                 <Icon className={`h-6 w-6 ${color}`} />
@@ -129,39 +127,6 @@ const Dashboard: React.FC<DashboardProps> = ({ userRole }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Activities */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Activity className="h-5 w-5 text-blue-600" />
-              Recent Activities
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {recentActivities.map(({ id, action, patient, time, type }) => (
-                <div
-                  key={id}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-                >
-                  <div className="flex-1">
-                    <p className="font-medium text-gray-900">{action}</p>
-                    <p className="text-sm text-gray-600">Patient: {patient}</p>
-                  </div>
-                  <div className="text-right">
-                    <Badge
-                      className={badgeClasses[type] ?? badgeClasses.default}
-                    >
-                      {type}
-                    </Badge>
-                    <p className="text-xs text-gray-500 mt-1">{time}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
         {/* Quick Actions */}
         <Card>
           <CardHeader>
@@ -210,6 +175,39 @@ const Dashboard: React.FC<DashboardProps> = ({ userRole }) => {
                   <p className="font-medium text-gray-900">{label}</p>
                   <p className="text-sm text-gray-600">{desc}</p>
                 </button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Recent Activities */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Activity className="h-5 w-5 text-blue-600" />
+              Recent Activities
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {recentActivities.map(({ id, action, patient, time, type }) => (
+                <div
+                  key={id}
+                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                >
+                  <div className="flex-1">
+                    <p className="font-medium text-gray-900">{action}</p>
+                    <p className="text-sm text-gray-600">Patient: {patient}</p>
+                  </div>
+                  <div className="text-right">
+                    <Badge
+                      className={badgeClasses[type] ?? badgeClasses.default}
+                    >
+                      {type}
+                    </Badge>
+                    <p className="text-xs text-gray-500 mt-1">{time}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </CardContent>

@@ -1,30 +1,41 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Receipt, Calculator, Plus, Trash2, Eye, Download } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Receipt, Calculator, Plus, Trash2, Eye, Download } from "lucide-react";
 
 const BillGeneration = () => {
   const [billData, setBillData] = useState({
-    patientName: '',
-    patientId: '',
-    billDate: new Date().toISOString().split('T')[0],
-    doctorName: '',
-    department: ''
+    patientName: "",
+    patientId: "",
+    billDate: new Date().toISOString().split("T")[0],
+    doctorName: "",
+    department: "",
   });
 
   const [services, setServices] = useState([
-    { id: 1, description: 'Consultation Fee', quantity: 1, rate: 500, amount: 500 },
-    { id: 2, description: 'Lab Tests', quantity: 1, rate: 1200, amount: 1200 }
+    {
+      id: 1,
+      description: "Consultation Fee",
+      quantity: 1,
+      rate: 500,
+      amount: 500,
+    },
+    { id: 2, description: "Lab Tests", quantity: 1, rate: 1200, amount: 1200 },
   ]);
 
   const [newService, setNewService] = useState({
-    description: '',
+    description: "",
     quantity: 1,
-    rate: 0
+    rate: 0,
   });
 
   const addService = () => {
@@ -32,28 +43,30 @@ const BillGeneration = () => {
       const service = {
         id: Date.now(),
         ...newService,
-        amount: newService.quantity * newService.rate
+        amount: newService.quantity * newService.rate,
       };
       setServices([...services, service]);
-      setNewService({ description: '', quantity: 1, rate: 0 });
+      setNewService({ description: "", quantity: 1, rate: 0 });
     }
   };
 
   const removeService = (id: number) => {
-    setServices(services.filter(service => service.id !== id));
+    setServices(services.filter((service) => service.id !== id));
   };
 
   const updateService = (id: number, field: string, value: string | number) => {
-    setServices(services.map(service => {
-      if (service.id === id) {
-        const updated = { ...service, [field]: value };
-        if (field === 'quantity' || field === 'rate') {
-          updated.amount = updated.quantity * updated.rate;
+    setServices(
+      services.map((service) => {
+        if (service.id === id) {
+          const updated = { ...service, [field]: value };
+          if (field === "quantity" || field === "rate") {
+            updated.amount = updated.quantity * updated.rate;
+          }
+          return updated;
         }
-        return updated;
-      }
-      return service;
-    }));
+        return service;
+      })
+    );
   };
 
   const subtotal = services.reduce((sum, service) => sum + service.amount, 0);
@@ -61,11 +74,17 @@ const BillGeneration = () => {
   const total = subtotal + tax;
 
   const handleInputChange = (field: string, value: string) => {
-    setBillData(prev => ({ ...prev, [field]: value }));
+    setBillData((prev) => ({ ...prev, [field]: value }));
   };
 
   const generateBill = () => {
-    console.log('Generating bill:', { billData, services, subtotal, tax, total });
+    console.log("Generating bill:", {
+      billData,
+      services,
+      subtotal,
+      tax,
+      total,
+    });
     // Handle bill generation logic here
   };
 
@@ -74,7 +93,7 @@ const BillGeneration = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <Receipt className="h-6 w-6 text-orange-600" />
-          <h2 className="text-3xl font-bold text-gray-800">Bill Generation</h2>
+          <h2 className="text-2xl font-bold text-gray-800">Bill Generation</h2>
         </div>
         <div className="flex space-x-2">
           <Button variant="outline">
@@ -101,17 +120,21 @@ const BillGeneration = () => {
                 <Input
                   id="patientName"
                   value={billData.patientName}
-                  onChange={(e) => handleInputChange('patientName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientName", e.target.value)
+                  }
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="patientId">Patient ID</Label>
                 <Input
                   id="patientId"
                   value={billData.patientId}
-                  onChange={(e) => handleInputChange('patientId', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientId", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -122,7 +145,9 @@ const BillGeneration = () => {
                   id="billDate"
                   type="date"
                   value={billData.billDate}
-                  onChange={(e) => handleInputChange('billDate', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("billDate", e.target.value)
+                  }
                 />
               </div>
 
@@ -131,13 +156,20 @@ const BillGeneration = () => {
                 <Input
                   id="doctorName"
                   value={billData.doctorName}
-                  onChange={(e) => handleInputChange('doctorName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("doctorName", e.target.value)
+                  }
                 />
               </div>
 
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="department">Department</Label>
-                <Select value={billData.department} onValueChange={(value) => handleInputChange('department', value)}>
+                <Select
+                  value={billData.department}
+                  onValueChange={(value) =>
+                    handleInputChange("department", value)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select department" />
                   </SelectTrigger>
@@ -177,7 +209,7 @@ const BillGeneration = () => {
                 <span className="text-orange-600">₹{total.toFixed(2)}</span>
               </div>
             </div>
-            <Button 
+            <Button
               onClick={generateBill}
               className="w-full bg-orange-600 hover:bg-orange-700"
             >
@@ -200,11 +232,16 @@ const BillGeneration = () => {
               <Input
                 id="serviceDescription"
                 value={newService.description}
-                onChange={(e) => setNewService(prev => ({ ...prev, description: e.target.value }))}
+                onChange={(e) =>
+                  setNewService((prev) => ({
+                    ...prev,
+                    description: e.target.value,
+                  }))
+                }
                 placeholder="Enter service name"
               />
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="quantity">Quantity</Label>
               <Input
@@ -212,7 +249,12 @@ const BillGeneration = () => {
                 type="number"
                 min="1"
                 value={newService.quantity}
-                onChange={(e) => setNewService(prev => ({ ...prev, quantity: parseInt(e.target.value) || 1 }))}
+                onChange={(e) =>
+                  setNewService((prev) => ({
+                    ...prev,
+                    quantity: parseInt(e.target.value) || 1,
+                  }))
+                }
               />
             </div>
 
@@ -224,7 +266,12 @@ const BillGeneration = () => {
                 min="0"
                 step="0.01"
                 value={newService.rate}
-                onChange={(e) => setNewService(prev => ({ ...prev, rate: parseFloat(e.target.value) || 0 }))}
+                onChange={(e) =>
+                  setNewService((prev) => ({
+                    ...prev,
+                    rate: parseFloat(e.target.value) || 0,
+                  }))
+                }
               />
             </div>
 
@@ -249,11 +296,21 @@ const BillGeneration = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left p-3 font-semibold text-gray-700">Service Description</th>
-                  <th className="text-left p-3 font-semibold text-gray-700">Quantity</th>
-                  <th className="text-left p-3 font-semibold text-gray-700">Rate (₹)</th>
-                  <th className="text-left p-3 font-semibold text-gray-700">Amount (₹)</th>
-                  <th className="text-left p-3 font-semibold text-gray-700">Actions</th>
+                  <th className="text-left p-3 font-semibold text-gray-700">
+                    Service Description
+                  </th>
+                  <th className="text-left p-3 font-semibold text-gray-700">
+                    Quantity
+                  </th>
+                  <th className="text-left p-3 font-semibold text-gray-700">
+                    Rate (₹)
+                  </th>
+                  <th className="text-left p-3 font-semibold text-gray-700">
+                    Amount (₹)
+                  </th>
+                  <th className="text-left p-3 font-semibold text-gray-700">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -262,7 +319,13 @@ const BillGeneration = () => {
                     <td className="p-3">
                       <Input
                         value={service.description}
-                        onChange={(e) => updateService(service.id, 'description', e.target.value)}
+                        onChange={(e) =>
+                          updateService(
+                            service.id,
+                            "description",
+                            e.target.value
+                          )
+                        }
                       />
                     </td>
                     <td className="p-3">
@@ -270,7 +333,13 @@ const BillGeneration = () => {
                         type="number"
                         min="1"
                         value={service.quantity}
-                        onChange={(e) => updateService(service.id, 'quantity', parseInt(e.target.value) || 1)}
+                        onChange={(e) =>
+                          updateService(
+                            service.id,
+                            "quantity",
+                            parseInt(e.target.value) || 1
+                          )
+                        }
                         className="w-20"
                       />
                     </td>
@@ -280,11 +349,19 @@ const BillGeneration = () => {
                         min="0"
                         step="0.01"
                         value={service.rate}
-                        onChange={(e) => updateService(service.id, 'rate', parseFloat(e.target.value) || 0)}
+                        onChange={(e) =>
+                          updateService(
+                            service.id,
+                            "rate",
+                            parseFloat(e.target.value) || 0
+                          )
+                        }
                         className="w-24"
                       />
                     </td>
-                    <td className="p-3 font-semibold">{service.amount.toFixed(2)}</td>
+                    <td className="p-3 font-semibold">
+                      {service.amount.toFixed(2)}
+                    </td>
                     <td className="p-3">
                       <Button
                         variant="ghost"

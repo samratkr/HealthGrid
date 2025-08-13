@@ -118,11 +118,11 @@ const Sidebar = ({
       <div
         className={cn(
           "bg-white shadow-lg flex flex-col transition-all duration-300 ease-in-out",
-          isOpen ? "w-64" : "w-16"
+          isOpen ? "w-56" : "w-16"
         )}
       >
         {/* Header */}
-        <div className="p-4 border-b border-gray-200 flex items-center justify-between">
+        <div className="p-4 border-b border-gray-400 flex items-center justify-between">
           {isOpen && (
             <div className="flex items-center space-x-2">
               <img

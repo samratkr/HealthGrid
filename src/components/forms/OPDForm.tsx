@@ -1,43 +1,48 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ClipboardList, Calendar, User } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ClipboardList, Calendar, User } from "lucide-react";
 
 const OPDForm = () => {
   const [formData, setFormData] = useState({
-    patientName: '',
-    patientId: '',
-    age: '',
-    gender: '',
-    contactNumber: '',
-    address: '',
-    appointmentDate: new Date().toISOString().split('T')[0],
-    appointmentTime: '',
-    department: '',
-    doctor: '',
-    chiefComplaint: '',
-    symptoms: '',
-    duration: '',
-    previousTreatment: '',
-    allergies: '',
-    currentMedications: ''
+    patientName: "",
+    patientId: "",
+    age: "",
+    gender: "",
+    contactNumber: "",
+    address: "",
+    appointmentDate: new Date().toISOString().split("T")[0],
+    appointmentTime: "",
+    department: "",
+    doctor: "",
+    chiefComplaint: "",
+    symptoms: "",
+    duration: "",
+    previousTreatment: "",
+    allergies: "",
+    currentMedications: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('OPD form submitted:', formData);
+    console.log("OPD form submitted:", formData);
     // Handle form submission logic here
   };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
@@ -45,7 +50,9 @@ const OPDForm = () => {
     <div className="space-y-6">
       <div className="flex items-center space-x-2">
         <ClipboardList className="h-6 w-6 text-purple-600" />
-        <h2 className="text-3xl font-bold text-gray-800">OPD Registration Form</h2>
+        <h2 className="text-2xl font-bold text-gray-800">
+          OPD Registration Form
+        </h2>
       </div>
 
       <Card>
@@ -63,17 +70,21 @@ const OPDForm = () => {
                 <Input
                   id="patientName"
                   value={formData.patientName}
-                  onChange={(e) => handleInputChange('patientName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientName", e.target.value)
+                  }
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="patientId">Patient ID (if existing)</Label>
                 <Input
                   id="patientId"
                   value={formData.patientId}
-                  onChange={(e) => handleInputChange('patientId', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientId", e.target.value)
+                  }
                 />
               </div>
 
@@ -83,7 +94,7 @@ const OPDForm = () => {
                   id="age"
                   type="number"
                   value={formData.age}
-                  onChange={(e) => handleInputChange('age', e.target.value)}
+                  onChange={(e) => handleInputChange("age", e.target.value)}
                   required
                 />
               </div>
@@ -92,7 +103,10 @@ const OPDForm = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="gender">Gender</Label>
-                <Select value={formData.gender} onValueChange={(value) => handleInputChange('gender', value)}>
+                <Select
+                  value={formData.gender}
+                  onValueChange={(value) => handleInputChange("gender", value)}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select gender" />
                   </SelectTrigger>
@@ -109,14 +123,21 @@ const OPDForm = () => {
                 <Input
                   id="contactNumber"
                   value={formData.contactNumber}
-                  onChange={(e) => handleInputChange('contactNumber', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("contactNumber", e.target.value)
+                  }
                   required
                 />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="department">Department</Label>
-                <Select value={formData.department} onValueChange={(value) => handleInputChange('department', value)}>
+                <Select
+                  value={formData.department}
+                  onValueChange={(value) =>
+                    handleInputChange("department", value)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select department" />
                   </SelectTrigger>
@@ -137,7 +158,7 @@ const OPDForm = () => {
               <Textarea
                 id="address"
                 value={formData.address}
-                onChange={(e) => handleInputChange('address', e.target.value)}
+                onChange={(e) => handleInputChange("address", e.target.value)}
                 placeholder="Enter complete address..."
                 className="min-h-20"
               />
@@ -150,7 +171,9 @@ const OPDForm = () => {
                   id="appointmentDate"
                   type="date"
                   value={formData.appointmentDate}
-                  onChange={(e) => handleInputChange('appointmentDate', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("appointmentDate", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -161,7 +184,9 @@ const OPDForm = () => {
                   id="appointmentTime"
                   type="time"
                   value={formData.appointmentTime}
-                  onChange={(e) => handleInputChange('appointmentTime', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("appointmentTime", e.target.value)
+                  }
                 />
               </div>
 
@@ -170,7 +195,7 @@ const OPDForm = () => {
                 <Input
                   id="doctor"
                   value={formData.doctor}
-                  onChange={(e) => handleInputChange('doctor', e.target.value)}
+                  onChange={(e) => handleInputChange("doctor", e.target.value)}
                   placeholder="Doctor name (optional)"
                 />
               </div>
@@ -182,7 +207,9 @@ const OPDForm = () => {
                 <Textarea
                   id="chiefComplaint"
                   value={formData.chiefComplaint}
-                  onChange={(e) => handleInputChange('chiefComplaint', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("chiefComplaint", e.target.value)
+                  }
                   placeholder="Brief description of the main problem..."
                   className="min-h-24"
                   required
@@ -194,7 +221,9 @@ const OPDForm = () => {
                 <Textarea
                   id="symptoms"
                   value={formData.symptoms}
-                  onChange={(e) => handleInputChange('symptoms', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("symptoms", e.target.value)
+                  }
                   placeholder="Describe all symptoms experienced..."
                   className="min-h-24"
                 />
@@ -205,7 +234,9 @@ const OPDForm = () => {
                 <Input
                   id="duration"
                   value={formData.duration}
-                  onChange={(e) => handleInputChange('duration', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("duration", e.target.value)
+                  }
                   placeholder="e.g., 2 days, 1 week, 3 months"
                 />
               </div>
@@ -215,7 +246,9 @@ const OPDForm = () => {
                 <Textarea
                   id="previousTreatment"
                   value={formData.previousTreatment}
-                  onChange={(e) => handleInputChange('previousTreatment', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("previousTreatment", e.target.value)
+                  }
                   placeholder="Any previous treatment for this condition..."
                   className="min-h-20"
                 />
@@ -226,7 +259,9 @@ const OPDForm = () => {
                 <Input
                   id="allergies"
                   value={formData.allergies}
-                  onChange={(e) => handleInputChange('allergies', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("allergies", e.target.value)
+                  }
                   placeholder="List any known allergies"
                 />
               </div>
@@ -236,7 +271,9 @@ const OPDForm = () => {
                 <Textarea
                   id="currentMedications"
                   value={formData.currentMedications}
-                  onChange={(e) => handleInputChange('currentMedications', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("currentMedications", e.target.value)
+                  }
                   placeholder="List current medications with dosage..."
                   className="min-h-20"
                 />
@@ -244,7 +281,10 @@ const OPDForm = () => {
             </div>
 
             <div className="flex space-x-4">
-              <Button type="submit" className="bg-purple-600 hover:bg-purple-700">
+              <Button
+                type="submit"
+                className="bg-purple-600 hover:bg-purple-700"
+              >
                 Book Appointment
               </Button>
               <Button type="button" variant="outline">

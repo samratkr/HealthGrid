@@ -1,38 +1,37 @@
-
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Shield, FileText } from 'lucide-react';
+import { Shield, FileText } from "lucide-react";
 
 const ConsentForm = () => {
   const [formData, setFormData] = useState({
-    patientName: '',
-    patientId: '',
-    procedure: '',
-    doctorName: '',
-    risks: '',
-    benefits: '',
-    alternatives: '',
+    patientName: "",
+    patientId: "",
+    procedure: "",
+    doctorName: "",
+    risks: "",
+    benefits: "",
+    alternatives: "",
     patientConsent: false,
-    witnessName: '',
-    relationToPatient: '',
-    date: new Date().toISOString().split('T')[0]
+    witnessName: "",
+    relationToPatient: "",
+    date: new Date().toISOString().split("T")[0],
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Consent form submitted:', formData);
+    console.log("Consent form submitted:", formData);
     // Handle form submission logic here
   };
 
   const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
@@ -40,7 +39,9 @@ const ConsentForm = () => {
     <div className="space-y-6">
       <div className="flex items-center space-x-2">
         <Shield className="h-6 w-6 text-blue-600" />
-        <h2 className="text-3xl font-bold text-gray-800">Informed Consent Form</h2>
+        <h2 className="text-2xl font-bold text-gray-800">
+          Informed Consent Form
+        </h2>
       </div>
 
       <Card>
@@ -58,17 +59,21 @@ const ConsentForm = () => {
                 <Input
                   id="patientName"
                   value={formData.patientName}
-                  onChange={(e) => handleInputChange('patientName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientName", e.target.value)
+                  }
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="patientId">Patient ID</Label>
                 <Input
                   id="patientId"
                   value={formData.patientId}
-                  onChange={(e) => handleInputChange('patientId', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("patientId", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -78,7 +83,9 @@ const ConsentForm = () => {
                 <Input
                   id="procedure"
                   value={formData.procedure}
-                  onChange={(e) => handleInputChange('procedure', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("procedure", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -88,7 +95,9 @@ const ConsentForm = () => {
                 <Input
                   id="doctorName"
                   value={formData.doctorName}
-                  onChange={(e) => handleInputChange('doctorName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("doctorName", e.target.value)
+                  }
                   required
                 />
               </div>
@@ -100,7 +109,7 @@ const ConsentForm = () => {
                 <Textarea
                   id="risks"
                   value={formData.risks}
-                  onChange={(e) => handleInputChange('risks', e.target.value)}
+                  onChange={(e) => handleInputChange("risks", e.target.value)}
                   placeholder="Describe potential risks and complications..."
                   className="min-h-24"
                 />
@@ -111,7 +120,9 @@ const ConsentForm = () => {
                 <Textarea
                   id="benefits"
                   value={formData.benefits}
-                  onChange={(e) => handleInputChange('benefits', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("benefits", e.target.value)
+                  }
                   placeholder="Describe expected benefits..."
                   className="min-h-24"
                 />
@@ -122,7 +133,9 @@ const ConsentForm = () => {
                 <Textarea
                   id="alternatives"
                   value={formData.alternatives}
-                  onChange={(e) => handleInputChange('alternatives', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("alternatives", e.target.value)
+                  }
                   placeholder="Describe alternative treatment options..."
                   className="min-h-24"
                 />
@@ -135,7 +148,9 @@ const ConsentForm = () => {
                 <Input
                   id="witnessName"
                   value={formData.witnessName}
-                  onChange={(e) => handleInputChange('witnessName', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("witnessName", e.target.value)
+                  }
                 />
               </div>
 
@@ -144,7 +159,9 @@ const ConsentForm = () => {
                 <Input
                   id="relationToPatient"
                   value={formData.relationToPatient}
-                  onChange={(e) => handleInputChange('relationToPatient', e.target.value)}
+                  onChange={(e) =>
+                    handleInputChange("relationToPatient", e.target.value)
+                  }
                 />
               </div>
             </div>
@@ -154,11 +171,14 @@ const ConsentForm = () => {
                 <Checkbox
                   id="patientConsent"
                   checked={formData.patientConsent}
-                  onCheckedChange={(checked) => handleInputChange('patientConsent', checked)}
+                  onCheckedChange={(checked) =>
+                    handleInputChange("patientConsent", checked)
+                  }
                 />
                 <Label htmlFor="patientConsent" className="text-sm">
-                  I acknowledge that I have read and understood the information provided above. 
-                  I voluntarily consent to the procedure/treatment described.
+                  I acknowledge that I have read and understood the information
+                  provided above. I voluntarily consent to the
+                  procedure/treatment described.
                 </Label>
               </div>
             </div>
