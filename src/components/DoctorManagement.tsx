@@ -94,7 +94,7 @@ const DoctorManagement = () => {
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="px-6 py-4">
           <div className="flex items-center justify-between">
             <CardTitle>Doctor List</CardTitle>
             <div className="flex items-center space-x-2">
@@ -110,31 +110,31 @@ const DoctorManagement = () => {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
+            <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                <tr className="border-b border-gray-200 bg-gray-100">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Doctor ID
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Name
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Specialization
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Phone
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Email
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Experience
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Status
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Actions
                   </th>
                 </tr>
@@ -143,50 +143,52 @@ const DoctorManagement = () => {
                 {filteredDoctors.map((doctor) => (
                   <tr
                     key={doctor.id}
-                    className="border-b border-gray-100 hover:bg-gray-50"
+                    className="border-b border-gray-200 hover:bg-gray-50 text-sm"
                   >
-                    <td className="p-4 font-medium text-green-600">
+                    <td className="px-2 py-4 font-medium text-blue-600 whitespace-nowrap">
                       {doctor.id}
                     </td>
-                    <td className="p-4 font-medium">{doctor.name}</td>
-                    <td className="p-4">{doctor.specialization}</td>
-                    <td className="p-4">{doctor.phone}</td>
-                    <td className="p-4 text-blue-600">{doctor.email}</td>
-                    <td className="p-4">{doctor.experience}</td>
-                    <td className="p-4">
+                    <td className="px-2 py-4 font-medium whitespace-nowrap">
+                      {doctor.name}
+                    </td>
+                    <td className="px-2 py-4">{doctor.specialization}</td>
+                    <td className="px-2 py-4">{doctor.phone}</td>
+                    <td className="px-2 py-4 text-blue-600">{doctor.email}</td>
+                    <td className="px-2 py-4">{doctor.experience}</td>
+                    <td className="px-2 py-4">
                       <Badge className={getStatusBadge(doctor.status)}>
                         {doctor.status}
                       </Badge>
                     </td>
-                    <td className="p-4">
+                    <td className="px-2 py-4">
                       <div className="flex space-x-2">
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="h-6 w-6 p-0"
                         >
-                          <Eye className="h-4 w-4" />
+                          <Eye className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="h-6 w-6 p-0"
                         >
-                          <Edit className="h-4 w-4" />
+                          <Edit className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="h-6 w-6 p-0"
                         >
-                          <Calendar className="h-4 w-4" />
+                          <Calendar className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 text-red-600 hover:text-red-800"
+                          className="h-6 w-6 p-0 text-red-600 hover:text-red-800"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="h-3 w-3" />
                         </Button>
                       </div>
                     </td>

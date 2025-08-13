@@ -85,7 +85,7 @@ const PatientManagement = () => {
       </div>
 
       <Card>
-        <CardHeader>
+        <CardHeader className="px-6 py-4">
           <div className="flex items-center justify-between">
             <CardTitle>Patient List</CardTitle>
             <div className="flex items-center space-x-2">
@@ -101,34 +101,34 @@ const PatientManagement = () => {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
+            <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                <tr className="border-b border-gray-200 bg-gray-100">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Patient ID
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Name
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Age
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Gender
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Phone
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Department
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Status
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Last Visit
                   </th>
-                  <th className="text-left p-4 font-semibold text-gray-700">
+                  <th className="text-left px-2 py-4 font-semibold text-gray-700 whitespace-nowrap">
                     Actions
                   </th>
                 </tr>
@@ -137,44 +137,54 @@ const PatientManagement = () => {
                 {filteredPatients.map((patient) => (
                   <tr
                     key={patient.id}
-                    className="border-b border-gray-100 hover:bg-gray-50"
+                    className="border-b border-gray-200 hover:bg-gray-50 text-sm"
                   >
-                    <td className="p-4 font-medium text-blue-600">
+                    <td className="px-2 py-4 font-medium text-blue-600 whitespace-nowrap">
                       {patient.id}
                     </td>
-                    <td className="p-4 font-medium">{patient.name}</td>
-                    <td className="p-4">{patient.age}</td>
-                    <td className="p-4">{patient.gender}</td>
-                    <td className="p-4">{patient.phone}</td>
-                    <td className="p-4">{patient.department}</td>
-                    <td className="p-4">
-                      <Badge className={getStatusBadge(patient.status)}>
+                    <td className="px-2 py-4 font-medium whitespace-nowrap">
+                      {patient.name}
+                    </td>
+                    <td className="px-2 py-4">{patient.age}</td>
+                    <td className="px-2 py-4">{patient.gender}</td>
+                    <td className="px-2 py-4">{patient.phone}</td>
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      {patient.department}
+                    </td>
+                    <td className="px-2 py-4">
+                      <Badge
+                        className={`px-2 py-0.5 text-xs rounded-full ${getStatusBadge(
+                          patient.status
+                        )}`}
+                      >
                         {patient.status}
                       </Badge>
                     </td>
-                    <td className="p-4">{patient.lastVisit}</td>
-                    <td className="p-4">
-                      <div className="flex space-x-2">
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      {patient.lastVisit}
+                    </td>
+                    <td className="px-2 py-4">
+                      <div className="flex space-x-1">
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="h-6 w-6 p-0"
                         >
-                          <Eye className="h-4 w-4" />
+                          <Eye className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
+                          className="h-6 w-6 p-0"
                         >
-                          <Edit className="h-4 w-4" />
+                          <Edit className="h-3 w-3" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 text-red-600 hover:text-red-800"
+                          className="h-6 w-6 p-0 text-red-600 hover:text-red-800"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="h-3 w-3" />
                         </Button>
                       </div>
                     </td>

@@ -149,7 +149,7 @@ const Sidebar = ({
           </Button>
         </div>
 
-        <nav className="flex-1 p-4 space-y-2">
+        <nav className="flex-1 p-2">
           {visibleItems.map((item) => {
             const Icon = item.icon;
             return (

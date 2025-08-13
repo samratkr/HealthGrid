@@ -69,8 +69,8 @@ const AdmissionForm = () => {
           <CardHeader>
             <CardTitle>Personal Information</CardTitle>
           </CardHeader>
-          <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div>
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="space-y-2">
               <Label htmlFor="patientName">Patient Name *</Label>
               <Input
                 id="patientName"
@@ -81,7 +81,7 @@ const AdmissionForm = () => {
                 required
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="age">Age *</Label>
               <Input
                 id="age"
@@ -91,7 +91,7 @@ const AdmissionForm = () => {
                 required
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="gender">Gender *</Label>
               <Select
                 value={formData.gender}
@@ -107,7 +107,7 @@ const AdmissionForm = () => {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="contactNumber">Contact Number *</Label>
               <Input
                 id="contactNumber"
@@ -118,7 +118,7 @@ const AdmissionForm = () => {
                 required
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="emergencyContact">Emergency Contact</Label>
               <Input
                 id="emergencyContact"
@@ -128,7 +128,7 @@ const AdmissionForm = () => {
                 }
               />
             </div>
-            <div className="md:col-span-2 lg:col-span-1">
+            <div className="md:col-span-2 lg:col-span-1 space-y-2">
               <Label htmlFor="address">Address</Label>
               <Textarea
                 id="address"
@@ -146,7 +146,7 @@ const AdmissionForm = () => {
             <CardTitle>Admission Details</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="admissionDate">Admission Date *</Label>
               <Input
                 id="admissionDate"
@@ -158,7 +158,7 @@ const AdmissionForm = () => {
                 required
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="admissionTime">Admission Time *</Label>
               <Input
                 id="admissionTime"
@@ -170,7 +170,7 @@ const AdmissionForm = () => {
                 required
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="department">Department *</Label>
               <Select
                 value={formData.department}
@@ -191,7 +191,7 @@ const AdmissionForm = () => {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="consultingDoctor">Consulting Doctor *</Label>
               <Select
                 value={formData.consultingDoctor}
@@ -210,7 +210,7 @@ const AdmissionForm = () => {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="admissionType">Admission Type *</Label>
               <Select
                 value={formData.admissionType}
@@ -228,7 +228,7 @@ const AdmissionForm = () => {
                 </SelectContent>
               </Select>
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="roomType">Room Type</Label>
               <Select
                 value={formData.roomType}
@@ -254,7 +254,7 @@ const AdmissionForm = () => {
             <CardTitle>Medical Information</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="currentSymptoms">Current Symptoms</Label>
               <Textarea
                 id="currentSymptoms"
@@ -265,7 +265,7 @@ const AdmissionForm = () => {
                 rows={3}
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="medicalHistory">Medical History</Label>
               <Textarea
                 id="medicalHistory"
@@ -276,7 +276,7 @@ const AdmissionForm = () => {
                 rows={3}
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="allergies">Known Allergies</Label>
               <Textarea
                 id="allergies"
@@ -285,7 +285,7 @@ const AdmissionForm = () => {
                 rows={2}
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="medications">Current Medications</Label>
               <Textarea
                 id="medications"
@@ -305,7 +305,7 @@ const AdmissionForm = () => {
             <CardTitle>Insurance & Guardian Information</CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="insuranceProvider">Insurance Provider</Label>
               <Input
                 id="insuranceProvider"
@@ -315,7 +315,7 @@ const AdmissionForm = () => {
                 }
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="policyNumber">Policy Number</Label>
               <Input
                 id="policyNumber"
@@ -325,7 +325,7 @@ const AdmissionForm = () => {
                 }
               />
             </div>
-            <div>
+            <div className="space-y-2">
               <Label htmlFor="guardianName">Guardian Name</Label>
               <Input
                 id="guardianName"
